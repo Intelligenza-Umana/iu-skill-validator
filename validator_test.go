@@ -31,6 +31,11 @@ func TestValidateSkillDirFixtures(t *testing.T) {
 			skillDir:    "./fixtures/invalid-traversal",
 			wantFinding: "path traversal",
 		},
+		{
+			name:        "missing description field",
+			skillDir:    "./fixtures/invalid-no-description",
+			wantFinding: `non-empty "description" field`,
+		},
 	}
 
 	for _, tt := range tests {
